@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="description" content="SJBJ House and Toilet Cleaning Service Bangarpet - Professional Cleaning Services">
+    <title>SJBJ House and Toilet Cleaning Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding-bottom: 80px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 20px 20px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+            margin-bottom: 15px;
+        }
+
+        .language-toggle {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            border-radius: 25px;
+            padding: 6px;
+            display: inline-flex;
+            gap: 5px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 18px;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: bold;
+            border-left: 4px solid #667eea;
+            padding-left: 12px;
+        }
+
+        .info-card {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #e0e7ff;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e7ff;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .info-value {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .service-card {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+            transition: all 0.3s;
+        }
+
+        .service-card:active {
+            transform: scale(0.98);
+            box-shadow: 0 1px 4px rgba(102, 126, 234, 0.2);
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .service-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            flex: 1;
+        }
+
+        .service-icon {
+            font-size: 24px;
+            margin-left: 10px;
+        }
+
+        .service-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .service-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8f9ff;
+            padding: 10px 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .price-label {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .price-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .book-btn:active {
+            transform: scale(0.97);
+            opacity: 0.9;
+        }
+
+        .contact-buttons {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 12px 20px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .btn-call {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #f59e0b;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(245, 158, 11, 0.1);
+        }
+
+        .highlight strong {
+            color: #d97706;
+            font-size: 15px;
+        }
+
+        .highlight p {
+            color: #92400e;
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 0;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            animation: slideUp 0.3s;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 20px 20px 0 0;
+            position: relative;
+        }
+
+        .modal-header h2 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .modal-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            color: white;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e7ff;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .price-range {
+            background: #f8f9ff;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #764ba2;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .features-list {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .features-list p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .features-list p:last-child {
+            margin-bottom: 0;
+        }
+
+        .location-btn {
+            width: 100%;
+            padding: 12px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .location-btn:active {
+            background: #dc2626;
+        }
+
+        .success-message {
+            background: #d1fae5;
+            border: 2px solid #10b981;
+            color: #065f46;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 data-kn="🏠 SJBJ House and Toilet Cleaning Service" 
+                data-en="🏠 SJBJ House and Toilet Cleaning Service">
+                🏠 SJBJ House and Toilet Cleaning Service
+            </h1>
+            <p data-kn="ಬಂಗಾರಪೇಟೆ - ವೃತ್ತಿಪರ ಶುಚಿಗೊಳಿಸುವ ಸೇವೆ" 
+               data-en="Bangarpet - Professional Cleaning Service">
+                ಬಂಗಾರಪೇಟೆ - ವೃತ್ತಿಪರ ಶುಚಿಗೊಳಿಸುವ ಸೇವೆ
+            </p>
+            <div class="language-toggle">
+                <button class="lang-btn active" onclick="setLanguage('kn')" id="btnKn">ಕನ್ನಡ</button>
+                <button class="lang-btn" onclick="setLanguage('en')" id="btnEn">English</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Business Info -->
+            <div class="section">
+                <div class="section-title" data-kn="📋 ಸೇವಾ ಮಾಹಿತಿ" data-en="📋 Service Information">
+                    📋 ಸೇವಾ ಮಾಹಿತಿ
+                </div>
+                <div class="info-card">
+                    <div class="info-row">
+                        <span class="info-label" data-kn="📍 ಸೇವಾ ಪ್ರದೇಶ:" data-en="📍 Service Area:">📍 ಸೇವಾ ಪ್ರದೇಶ:</span>
+                        <span class="info-value" data-kn="ಬಂಗಾರಪೇಟೆ" data-en="Bangarpet">ಬಂಗಾರಪೇಟೆ</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label" data-kn="⏰ ಸಮಯ:" data-en="⏰ Timing:">⏰ ಸಮಯ:</span>
+                        <span class="info-value">7:00 AM - 7:00 PM</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label" data-kn="📞 ಸಂಪರ್ಕ:" data-en="📞 Contact:">📞 ಸಂಪರ್ಕ:</span>
+                        <span class="info-value">8792679989</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Special Offer -->
+            <div class="highlight">
+                <strong data-kn="⚡ ವಿಶೇಷ ಆಫರ್!" data-en="⚡ Special Offer!">⚡ ವಿಶೇಷ ಆಫರ್!</strong>
+                <p data-kn="ಮೊದಲ ಬಾರಿ ಗ್ರಾಹಕರಿಗೆ 10% ರಿಯಾಯಿತಿ! ಇಂದೇ ಬುಕ್ ಮಾಡಿ!" 
+                   data-en="10% discount for first-time customers! Book today!">
+                    ಮೊದಲ ಬಾರಿ ಗ್ರಾಹಕರಿಗೆ 10% ರಿಯಾಯಿತಿ! ಇಂದೇ ಬುಕ್ ಮಾಡಿ!
+                </p>
+            </div>
+
+            <!-- Customer Materials Info -->
+            <div class="info-card" style="border: 2px solid #10b981; background: #ecfdf5;">
+                <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                    <span style="font-size: 24px; margin-right: 10px;">🧴</span>
+                    <strong style="color: #059669; font-size: 16px;" 
+                            data-kn="ಗ್ರಾಹಕರು ವಸ್ತುಗಳನ್ನು ಒದಗಿಸಬೇಕು" 
+                            data-en="Customer Must Provide Materials">
+                        ಗ್ರಾಹಕರು ವಸ್ತುಗಳನ್ನು ಒದಗಿಸಬೇಕು
+                    </strong>
+                </div>
+                <div style="background: white; padding: 12px; border-radius: 8px; margin-bottom: 10px;">
+                    <p style="font-size: 14px; color: #065f46; margin-bottom: 8px;" 
+                       data-kn="📌 ಗ್ರಾಹಕರು ತರಬೇಕಾದವು:" 
+                       data-en="📌 Customer should provide:">
+                        📌 ಗ್ರಾಹಕರು ತರಬೇಕಾದವು:
+                    </p>
+                    <p style="font-size: 13px; color: #047857; line-height: 1.6;" 
+                       data-kn="✓ ಶುಚಿಗೊಳಿಸುವ ದ್ರವಗಳು (Cleaning liquids)<br>✓ ಬ್ರಷ್, ಸ್ಕ್ರಬ್ಬರ್<br>✓ ಬಕೆಟ್, ಮಗ್ಗ<br>✓ ಬಟ್ಟೆಗಳು, ತೊಗಲು<br>✓ ಇತರೆ ಅಗತ್ಯ ವಸ್ತುಗಳು" 
+                       data-en="✓ Cleaning liquids<br>✓ Brush, scrubber<br>✓ Bucket, mug<br>✓ Cloths, wipes<br>✓ Other necessary materials">
+                        ✓ ಶುಚಿಗೊಳಿಸುವ ದ್ರವಗಳು (Cleaning liquids)<br>
+                        ✓ ಬ್ರಷ್, ಸ್ಕ್ರಬ್ಬರ್<br>
+                        ✓ ಬಕೆಟ್, ಮಗ್ಗ<br>
+                        ✓ ಬಟ್ಟೆಗಳು, ತೊಗಲು<br>
+                        ✓ ಇತರೆ ಅಗತ್ಯ ವಸ್ತುಗಳು
+                    </p>
+                </div>
+                <div style="background: #fef3c7; padding: 10px; border-radius: 8px; border-left: 3px solid #f59e0b;">
+                    <p style="font-size: 13px; color: #92400e; font-weight: 600;" 
+                       data-kn="🌿 ನಾವು ಯಾವುದೇ ರಾಸಾಯನಿಕಗಳನ್ನು (chemicals) ಬಳಸುವುದಿಲ್ಲ - ನಿಮ್ಮ ಆರೋಗ್ಯಕ್ಕಾಗಿ ಸುರಕ್ಷಿತ!" 
+                       data-en="🌿 We don't use any chemicals - Safe for your health!">
+                        🌿 ನಾವು ಯಾವುದೇ ರಾಸಾಯನಿಕಗಳನ್ನು (chemicals) ಬಳಸುವುದಿಲ್ಲ - ನಿಮ್ಮ ಆರೋಗ್ಯಕ್ಕಾಗಿ ಸುರಕ್ಷಿತ!
+                    </p>
+                </div>
+            </div>
+
+            <!-- Services -->
+            <div class="section">
+                <div class="section-title" data-kn="🧹 ನಮ್ಮ ಸೇವೆಗಳು" data-en="🧹 Our Services">
+                    🧹 ನಮ್ಮ ಸೇವೆಗಳು
+                </div>
+
+                <!-- Toilet Cleaning -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-name">Toilet Cleaning</div>
+                        <div class="service-icon">🚽</div>
+                    </div>
+                    <div class="service-desc" 
+                         data-kn="ಸಂಪೂರ್ಣ ಶೌಚಾಲಯ ಶುಚಿಗೊಳಿಸುವಿಕೆ - ಟಾಯ್ಲೆಟ್ ಬೌಲ್, ಸಿಂಕ್, ನೆಲ, ಗೋಡೆಗಳು, ಟೈಲ್ಸ್"
+                         data-en="Complete toilet cleaning - Toilet bowl, sink, floor, walls, tiles">
+                        ಸಂಪೂರ್ಣ ಶೌಚಾಲಯ ಶುಚಿಗೊಳಿಸುವಿಕೆ - ಟಾಯ್ಲೆಟ್ ಬೌಲ್, ಸಿಂಕ್, ನೆಲ, ಗೋಡೆಗಳು, ಟೈಲ್ಸ್
+                    </div>
+                    <div style="background: #fef3c7; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #f59e0b;">
+                        <p style="font-size: 13px; color: #92400e; font-weight: 600;" 
+                           data-kn="⏱️ ಸಮಯ: 1 ರಿಂದ 1.5 ಗಂಟೆಗಳು" 
+                           data-en="⏱️ Duration: 1 to 1.5 hours">
+                            ⏱️ ಸಮಯ: 1 ರಿಂದ 1.5 ಗಂಟೆಗಳು
+                        </p>
+                    </div>
+                    <div class="price-range" data-kn="₹250 - ₹400 ಪ್ರತಿ ಟಾಯ್ಲೆಟ್" data-en="₹250 - ₹400 per Toilet">
+                        ₹250 - ₹400 ಪ್ರತಿ ಟಾಯ್ಲೆಟ್
+                    </div>
+                    <button class="book-btn" onclick="openBooking('Toilet Cleaning', '250-400')">
+                        <span data-kn="📅 ಈಗ ಬುಕ್ ಮಾಡಿ" data-en="📅 Book Now">📅 ಈಗ ಬುಕ್ ಮಾಡಿ</span>
+                    </button>
+                </div>
+
+                <!-- Deep Cleaning -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-name">Deep Cleaning</div>
+                        <div class="service-icon">💎</div>
+                    </div>
+                    <div class="service-desc"
+                         data-kn="ಸಂಪೂರ್ಣ ಆಳವಾದ ಶುಚಿಗೊಳಿಸುವಿಕೆ - ಎಲ್ಲಾ ಮೂಲೆಗಳು, ಗಂಟುಗಳು, ಛಾವಣಿ, ಕಿಟಕಿಗಳು"
+                         data-en="Complete deep cleaning - All corners, knots, ceiling, windows">
+                        ಸಂಪೂರ್ಣ ಆಳವಾದ ಶುಚಿಗೊಳಿಸುವಿಕೆ - ಎಲ್ಲಾ ಮೂಲೆಗಳು, ಗಂಟುಗಳು, ಛಾವಣಿ, ಕಿಟಕಿಗಳು
+                    </div>
+                    <div style="background: #fef3c7; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #f59e0b;">
+                        <p style="font-size: 13px; color: #92400e; font-weight: 600;" 
+                           data-kn="⏱️ ಸಮಯ: 1 ರಿಂದ 1.5 ಗಂಟೆಗಳು" 
+                           data-en="⏱️ Duration: 1 to 1.5 hours">
+                            ⏱️ ಸಮಯ: 1 ರಿಂದ 1.5 ಗಂಟೆಗಳು
+                        </p>
+                    </div>
+                    <div class="price-range">₹500 - ₹750</div>
+                    <button class="book-btn" onclick="openBooking('Deep Cleaning', '500-750')">
+                        <span data-kn="📅 ಈಗ ಬುಕ್ ಮಾಡಿ" data-en="📅 Book Now">📅 ಈಗ ಬುಕ್ ಮಾಡಿ</span>
+                    </button>
+                </div>
+
+                <!-- Kitchen Cleaning -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-name">Kitchen Cleaning</div>
+                        <div class="service-icon">🍳</div>
+                    </div>
+                    <div class="service-desc"
+                         data-kn="ಅಡುಗೆ ಮನೆ ಸಂಪೂರ್ಣ ಶುಚಿಗೊಳಿಸುವಿಕೆ - ಗ್ಯಾಸ್ ಸ್ಟೌವ್, ಚಿಮ್ನಿ, ಸಿಂಕ್, ಕ್ಯಾಬಿನೆಟ್, ನೆಲ"
+                         data-en="Complete kitchen cleaning - Gas stove, chimney, sink, cabinets, floor">
+                        ಅಡುಗೆ ಮನೆ ಸಂಪೂರ್ಣ ಶುಚಿಗೊಳಿಸುವಿಕೆ - ಗ್ಯಾಸ್ ಸ್ಟೌವ್, ಚಿಮ್ನಿ, ಸಿಂಕ್, ಕ್ಯಾಬಿನೆಟ್, ನೆಲ
+                    </div>
+                    <div style="background: #fef3c7; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #f59e0b;">
+                        <p style="font-size: 13px; color: #92400e; font-weight: 600;" 
+                           data-kn="⏱️ ಸಮಯ: 1 ರಿಂದ 1.5 ಗಂಟೆಗಳು" 
+                           data-en="⏱️ Duration: 1 to 1.5 hours">
+                            ⏱️ ಸಮಯ: 1 ರಿಂದ 1.5 ಗಂಟೆಗಳು
+                        </p>
+                    </div>
+                    <div class="price-range">₹300 - ₹500</div>
+                    <button class="book-btn" onclick="openBooking('Kitchen Cleaning', '300-500')">
+                        <span data-kn="📅 ಈಗ ಬುಕ್ ಮಾಡಿ" data-en="📅 Book Now">📅 ಈಗ ಬುಕ್ ಮಾಡಿ</span>
+                    </button>
+                </div>
+
+                <!-- Fan Cleaning -->
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-name">Fan Cleaning</div>
+                        <div class="service-icon">🌀</div>
+                    </div>
+                    <div class="service-desc"
+                         data-kn="ಸೀಲಿಂಗ್ ಫ್ಯಾನ್ ಸಂಪೂರ್ಣ ಶುಚಿಗೊಳಿಸುವಿಕೆ - ಬ್ಲೇಡ್ಸ್, ಮೋಟಾರ್ ಕವರ್, ಧೂಳು ತೆಗೆಯುವಿಕೆ"
+                         data-en="Complete fan cleaning - Blades, motor cover, dust removal">
+                        ಸೀಲಿಂಗ್ ಫ್ಯಾನ್ ಸಂಪೂರ್ಣ ಶುಚಿಗೊಳಿಸುವಿಕೆ - ಬ್ಲೇಡ್ಸ್, ಮೋಟಾರ್ ಕವರ್, ಧೂಳು ತೆಗೆಯುವಿಕೆ
+                    </div>
+                    <div style="background: #fef3c7; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid #f59e0b;">
+                        <p style="font-size: 13px; color: #92400e; font-weight: 600;" 
+                           data-kn="⏱️ ಸಮಯ: 1 ರಿಂದ 1.5 ಗಂಟೆಗಳು" 
+                           data-en="⏱️ Duration: 1 to 1.5 hours">
+                            ⏱️ ಸಮಯ: 1 ರಿಂದ 1.5 ಗಂಟೆಗಳು
+                        </p>
+                    </div>
+                    <div class="price-range" data-kn="₹75 ಪ್ರತಿ ಫ್ಯಾನ್" data-en="₹75 per Fan">
+                        ₹75 ಪ್ರತಿ ಫ್ಯಾನ್
+                    </div>
+                    <button class="book-btn" onclick="openBooking('Fan Cleaning', '75')">
+                        <span data-kn="📅 ಈಗ ಬುಕ್ ಮಾಡಿ" data-en="📅 Book Now">📅 ಈಗ ಬುಕ್ ಮಾಡಿ</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Why Choose Us -->
+            <div class="section">
+                <div class="section-title" data-kn="⭐ ನಮ್ಮನ್ನು ಏಕೆ ಆರಿಸಬೇಕು?" data-en="⭐ Why Choose Us?">
+                    ⭐ ನಮ್ಮನ್ನು ಏಕೆ ಆರಿಸಬೇಕು?
+                </div>
+                <div class="features-list">
+                    <p data-kn="✅ ವೃತ್ತಿಪರ ತರಬೇತಿ ಪಡೆದ ಸಿಬ್ಬಂದಿ" data-en="✅ Professional trained staff">
+                        ✅ ವೃತ್ತಿಪರ ತರಬೇತಿ ಪಡೆದ ಸಿಬ್ಬಂದಿ
+                    </p>
+                    <p data-kn="✅ ರಾಸಾಯನಿಕ ರಹಿತ ಶುಚಿಗೊಳಿಸುವಿಕೆ (Chemical-free)" data-en="✅ Chemical-free cleaning">
+                        ✅ ರಾಸಾಯನಿಕ ರಹಿತ ಶುಚಿಗೊಳಿಸುವಿಕೆ (Chemical-free)
+                    </p>
+                    <p data-kn="✅ ನಿಮ್ಮ ವಸ್ತುಗಳೊಂದಿಗೆ ಕೆಲಸ - ಸುರಕ್ಷಿತ ಮತ್ತು ನಂಬಲರ್ಹ" data-en="✅ Work with your materials - Safe and reliable">
+                        ✅ ನಿಮ್ಮ ವಸ್ತುಗಳೊಂದಿಗೆ ಕೆಲಸ - ಸುರಕ್ಷಿತ ಮತ್ತು ನಂಬಲರ್ಹ
+                    </p>
+                    <p data-kn="✅ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಸೇವೆ" data-en="✅ Timely service">
+                        ✅ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಸೇವೆ
+                    </p>
+                    <p data-kn="✅ ಸಮಂಜಸ ಬೆಲೆ" data-en="✅ Reasonable pricing">
+                        ✅ ಸಮಂಜಸ ಬೆಲೆ
+                    </p>
+                    <p data-kn="✅ 100% ತೃಪ್ತಿ ಖಾತರಿ" data-en="✅ 100% satisfaction guarantee">
+                        ✅ 100% ತೃಪ್ತಿ ಖಾತರಿ
+                    </p>
+                    <p data-kn="✅ ಬಂಗಾರಪೇಟೆಯಲ್ಲಿ ವಿಶ್ವಾಸಾರ್ಹ ಸೇವೆ" data-en="✅ Trusted service in Bangarpet">
+                        ✅ ಬಂಗಾರಪೇಟೆಯಲ್ಲಿ ವಿಶ್ವಾಸಾರ್ಹ ಸೇವೆ
+                    </p>
+                </div>
+            </div>
+
+            <!-- Work Hours -->
+            <div class="section">
+                <div class="section-title" data-kn="🕐 ಕೆಲಸದ ಸಮಯ" data-en="🕐 Working Hours">
+                    🕐 ಕೆಲಸದ ಸಮಯ
+                </div>
+                <div class="info-card">
+                    <p style="text-align: center; font-size: 16px; color: #667eea; font-weight: bold;"
+                       data-kn="ಸೋಮವಾರ - ಭಾನುವಾರ" data-en="Monday - Sunday">
+                        ಸೋಮವಾರ - ಭಾನುವಾರ<br>
+                        7:00 AM - 7:00 PM
+                    </p>
+                    <p style="text-align: center; margin-top: 10px; color: #666; font-size: 13px;"
+                       data-kn="ತುರ್ತು ಸೇವೆಗಾಗಿ ಕರೆ ಮಾಡಿ" data-en="Call for emergency service">
+                        ತುರ್ತು ಸೇವೆಗಾಗಿ ಕರೆ ಮಾಡಿ
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fixed Contact Buttons -->
+        <div class="contact-buttons">
+            <a href="tel:8792679989" class="btn btn-call">
+                <span data-kn="📞 ಕರೆ" data-en="📞 Call">📞 ಕರೆ</span>
+            </a>
+            <a href="https://wa.me/918792679989?text=Hello%20SJBJ%20Cleaning,%20I%20need%20cleaning%20service" class="btn btn-whatsapp">
+                💬 WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Booking</h2>
+                <p data-kn="ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ" data-en="Enter your details" id="modalSubtitle">
+                    ನಿಮ್ಮ ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ
+                </p>
+                <span class="close" onclick="closeBooking()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label class="form-label" data-kn="ಸೇವೆ" data-en="Service">ಸೇವೆ</label>
+                        <input type="text" id="serviceType" class="form-input" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-kn="ನಿಮ್ಮ ಹೆಸರು *" data-en="Your Name *">ನಿಮ್ಮ ಹೆಸರು *</label>
+                        <input type="text" id="customerName" class="form-input" 
+                               data-kn-placeholder="ಹೆಸರು ನಮೂದಿಸಿ" 
+                               data-en-placeholder="Enter name" 
+                               placeholder="ಹೆಸರು ನಮೂದಿಸಿ" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-kn="ಮೊಬೈಲ್ ನಂಬರ್ *" data-en="Mobile Number *">ಮೊಬೈಲ್ ನಂಬರ್ *</label>
+                        <input type="tel" id="customerPhone" class="form-input" 
+                               data-kn-placeholder="10 ಅಂಕಿಗಳ ನಂಬರ್" 
+                               data-en-placeholder="10 digit number" 
+                               placeholder="10 ಅಂಕಿಗಳ ನಂಬರ್" 
+                               pattern="[0-9]{10}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-kn="ವಿಳಾಸ *" data-en="Address *">ವಿಳಾಸ *</label>
+                        <textarea id="customerAddress" class="form-textarea" 
+                                  data-kn-placeholder="ನಿಮ್ಮ ಸಂಪೂರ್ಣ ವಿಳಾಸ" 
+                                  data-en-placeholder="Your complete address" 
+                                  placeholder="ನಿಮ್ಮ ಸಂಪೂರ್ಣ ವಿಳಾಸ" required></textarea>
+                        <button type="button" class="location-btn" onclick="shareLocation()">
+                            <span data-kn="📍 GPS Location ಹಂಚಿಕೊಳ್ಳಿ" data-en="📍 Share GPS Location">
+                                📍 GPS Location ಹಂಚಿಕೊಳ್ಳಿ
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-kn="ಬುಕಿಂಗ್ ದಿನಾಂಕ *" data-en="Booking Date *">ಬುಕಿಂಗ್ ದಿನಾಂಕ *</label>
+                        <input type="date" id="bookingDate" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" data-kn="ಸಮಯ *" data-en="Time *">ಸಮಯ *</label>
+                        <select id="bookingTime" class="form-select" required>
+                            <option value="" data-kn="ಸಮಯ ಆಯ್ಕೆ ಮಾಡಿ" data-en="Select time">ಸಮಯ ಆಯ್ಕೆ ಮಾಡಿ</option>
+                            <option value="7:00 AM">7:00 AM</option>
+                            <option value="8:00 AM">8:00 AM</option>
+                            <option value="9:00 AM">9:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="1:00 PM">1:00 PM</option>
+                            <option value="2:00 PM">2:00 PM</option>
+                            <option value="3:00 PM">3:00 PM</option>
+                            <option value="4:00 PM">4:00 PM</option>
+                            <option value="5:00 PM">5:00 PM</option>
+                            <option value="6:00 PM">6:00 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" 
+                               data-kn="ವಿಶೇಷ ಸೂಚನೆಗಳು (ಐಚ್ಛಿಕ)" 
+                               data-en="Special Instructions (Optional)">
+                            ವಿಶೇಷ ಸೂಚನೆಗಳು (ಐಚ್ಛಿಕ)
+                        </label>
+                        <textarea id="specialNotes" class="form-textarea" 
+                                  data-kn-placeholder="ಯಾವುದಾದರೂ ವಿಶೇಷ ಅಗತ್ಯತೆಗಳು..." 
+                                  data-en-placeholder="Any special requirements..." 
+                                  placeholder="ಯಾವುದಾದರೂ ವಿಶೇಷ ಅಗತ್ಯತೆಗಳು..."></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <span data-kn="✅ ಬುಕಿಂಗ್ ದೃಢೀಕರಿಸಿ" data-en="✅ Confirm Booking">
+                            ✅ ಬುಕಿಂಗ್ ದೃಢೀಕರಿಸಿ
+                        </span>
+                    </button>
+
+                    <div id="successMessage" class="success-message">
+                        <span data-kn="✅ ಬುಕಿಂಗ್ ಯಶಸ್ವಿಯಾಗಿದೆ! ನಾವು ಶೀಘ್ರದಲ್ಲೇ ಸಂಪರ್ಕಿಸುತ್ತೇವೆ." 
+                              data-en="✅ Booking successful! We will contact you soon.">
+                            ✅ ಬುಕಿಂಗ್ ಯಶಸ್ವಿಯಾಗಿದೆ! ನಾವು ಶೀಘ್ರದಲ್ಲೇ ಸಂಪರ್ಕಿಸುತ್ತೇವೆ.
+                        </span>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLocation = '';
+        let currentLang = 'kn'; // Default language
+
+        // Language Translation
+        const translations = {
+            whatsappMessageKn: 'ನಮಸ್ಕಾರ%20SJBJ%20Cleaning,%20ನನಗೆ%20cleaning%20service%20ಬೇಕು',
+            whatsappMessageEn: 'Hello%20SJBJ%20Cleaning,%20I%20need%20cleaning%20service'
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Update button states
+            document.getElementById('btnKn').classList.toggle('active', lang === 'kn');
+            document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-kn]').forEach(element => {
+                const text = element.getAttribute(`data-${lang}`);
+                if (text) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        const placeholderAttr = `data-${lang}-placeholder`;
+                        const placeholder = element.getAttribute(placeholderAttr);
+                        if (placeholder) {
+                            element.placeholder = placeholder;
+                        }
+                    } else {
+                        element.textContent = text;
+                    }
+                }
+            });
+
+            // Update WhatsApp link
+            const whatsappBtn = document.querySelector('.btn-whatsapp');
+            const whatsappMsg = lang === 'kn' ? translations.whatsappMessageKn : translations.whatsappMessageEn;
+            whatsappBtn.href = `https://wa.me/918792679989?text=${whatsappMsg}`;
+            
+            // Save preference
+            localStorage.setItem('preferredLanguage', lang);
+        }
+
+        // Load saved language preference
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLang = localStorage.getItem('preferredLanguage') || 'kn';
+            setLanguage(savedLang);
+            
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').setAttribute('min', today);
+        });
+
+        function openBooking(serviceName, priceRange) {
+            document.getElementById('bookingModal').style.display = 'block';
+            document.getElementById('modalTitle').textContent = serviceName;
+            document.getElementById('serviceType').value = `${serviceName} (₹${priceRange})`;
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBooking() {
+            document.getElementById('bookingModal').style.display = 'none';
+            document.getElementById('bookingForm').reset();
+            document.getElementById('successMessage').style.display = 'none';
+            currentLocation = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target == modal) {
+                closeBooking();
+            }
+        }
+
+        function shareLocation() {
+            if ("geolocation" in navigator) {
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        currentLocation = `https://www.google.com/maps?q=${lat},${lng}`;
+                        const addressField = document.getElementById('customerAddress');
+                        addressField.value = `GPS Location: ${lat.toFixed(6)}, ${lng.toFixed(6)}\n${addressField.value}`;
+                        const successMsg = currentLang === 'kn' ? '✅ Location ಸೇರಿಸಲಾಗಿದೆ!' : '✅ Location added!';
+                        alert(successMsg);
+                    },
+                    function(error) {
+                        const errorMsg = currentLang === 'kn' 
+                            ? '❌ Location access ನಿರಾಕರಿಸಲಾಗಿದೆ. ದಯವಿಟ್ಟು manually ವಿಳಾಸ ನಮೂದಿಸಿ.'
+                            : '❌ Location access denied. Please enter address manually.';
+                        alert(errorMsg);
+                    }
+                );
+            } else {
+                const errorMsg = currentLang === 'kn' 
+                    ? '❌ ನಿಮ್ಮ browser GPS support ಮಾಡುವುದಿಲ್ಲ'
+                    : '❌ Your browser does not support GPS';
+                alert(errorMsg);
+            }
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const serviceName = document.getElementById('serviceType').value;
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const notes = document.getElementById('specialNotes').value;
+
+            let message = `🔔 *New Booking*%0A%0A`;
+            message += `📋 *Service:* ${serviceName}%0A`;
+            message += `👤 *Name:* ${name}%0A`;
+            message += `📞 *Phone:* ${phone}%0A`;
+            message += `📍 *Address:* ${address}%0A`;
+            message += `📅 *Date:* ${date}%0A`;
+            message += `⏰ *Time:* ${time}%0A`;
+            
+            if (currentLocation) {
+                message += `🗺️ *Location:* ${currentLocation}%0A`;
+            }
+            
+            if (notes) {
+                message += `📝 *Notes:* ${notes}%0A`;
+            }
+
+            message += `%0A✅ Please confirm!`;
+
+            document.getElementById('successMessage').style.display = 'block';
+
+            setTimeout(function() {
+                window.open(`https://wa.me/918792679989?text=${message}`, '_blank');
+                setTimeout(closeBooking, 1000);
+            }, 1500);
+        });
+
+        document.getElementById('customerPhone').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+        });
+    </script>
+</body>
+</html>
